@@ -56,8 +56,28 @@ test("400字小説集、既存デザイン、他のアプリへのリンクを�
   assert.match(html, /href="\.\/index\.html"/);
   assert.match(html, /<h3>400字小説作成アプリ<\/h3>/);
 
+  const cardTitles = [...html.matchAll(/<h3>(.*?)<\/h3>/gs)].map((match) =>
+    match[1].trim(),
+  );
+  assert.deepEqual(cardTitles, [
+    "歴史の深層（試作版）",
+    "長編小説プロンプトメーカー",
+    "歴史ifシミュレーター",
+    "400字小説作成アプリ",
+    "将棋アドバイザー",
+    "人生アドバイスAIエージェント",
+    "愛嬌力トレーニングAI",
+    "恵比寿 サッポロ飲み放題 Finder",
+    "宴会ゲーム企画AI",
+    "宴会企画プロデューサーAI",
+    "愛妻プチ企画AI",
+    "旅行プラン実行AIエージェント",
+  ]);
+
   const existingLinks = [
     "https://history-depth.onrender.com/",
+    "./novel-prompt-maker/",
+    "https://history-if-simulator.onrender.com",
     "https://www.ichimoto-yoshio.com/",
     "./shogi-advisor/index.html",
     "https://ai-lab-life-advice-agent-flask.onrender.com",
