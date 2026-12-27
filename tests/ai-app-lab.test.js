@@ -4,7 +4,34 @@ const path = require("node:path");
 const test = require("node:test");
 
 const LAB_PATH = path.join(__dirname, "..", "ai-app-lab.html");
+const STYLE_PATH = path.join(__dirname, "..", "assets", "style.css");
 const html = fs.readFileSync(LAB_PATH, "utf8");
+const css = fs.readFileSync(STYLE_PATH, "utf8");
+
+test("初回起動待ちの案内をカード一覧の直前に1か所だけ表示する", () => {
+  const firstSentence = "一部のアプリは、初回表示に時間がかかることがあります。";
+  const secondSentence = "起動中の画面が出たら、そのまま少しお待ちください。";
+  const noteIndex = html.indexOf('<p class="app-launch-note">');
+  const gridIndex = html.indexOf('<div class="app-grid">');
+
+  assert.equal(html.split(firstSentence).length - 1, 1);
+  assert.equal(html.split(secondSentence).length - 1, 1);
+  assert.ok(noteIndex >= 0, "初回起動待ちの案内がありません");
+  assert.ok(noteIndex < gridIndex, "案内がカード一覧の直前にありません");
+  assert.match(
+    html.slice(noteIndex, gridIndex),
+    /一部のアプリは、初回表示に時間がかかることがあります。\s*<br \/>\s*起動中の画面が出たら、そのまま少しお待ちください。/,
+  );
+});
+
+test("初回起動待ちの案内をPC・スマートフォン向けに読みやすく表示する", () => {
+  assert.match(css, /\.app-launch-note\s*\{[^}]*font-size:\s*15px;/s);
+  assert.match(css, /\.app-launch-note\s*\{[^}]*padding:\s*12px 14px;/s);
+  assert.match(
+    css,
+    /@media \(max-width:\s*780px\)\s*\{[\s\S]*?\.app-launch-note\s*\{[^}]*font-size:\s*14px;/,
+  );
+});
 
 test("歴史の深層（試作版）を指定の紹介文とリンクで表示する", () => {
   assert.match(html, /<h3>歴史の深層（試作版）<\/h3>/);

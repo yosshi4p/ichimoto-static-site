@@ -199,6 +199,18 @@ a:hover{ text-decoration: underline; }
   font-size: 14px;
 }
 
+.app-launch-note{
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 12px;
+  background: rgba(102,217,239,.08);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
 .app-grid{
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -417,6 +429,7 @@ a:hover{ text-decoration: underline; }
   .nav{ flex-wrap: wrap; justify-content: flex-end; }
   .hero-cta-actions{ flex-direction: column; align-items: flex-start; }
   .featured-novel-card{ align-items: flex-start; flex-direction: column; }
+  .app-launch-note{ padding: 11px 12px; font-size: 14px; }
   .app-grid{ grid-template-columns: 1fr; }
 }
 
