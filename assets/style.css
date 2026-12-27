@@ -193,6 +193,10 @@ a:hover{ text-decoration: underline; }
   letter-spacing: .04em;
 }
 
+.ai-lab .section-heading h2{
+  margin-bottom: 0;
+}
+
 .section-heading p{
   margin: 0;
   color: var(--muted);

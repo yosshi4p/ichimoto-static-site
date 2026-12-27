@@ -8,6 +8,19 @@ const STYLE_PATH = path.join(__dirname, "..", "assets", "style.css");
 const html = fs.readFileSync(LAB_PATH, "utf8");
 const css = fs.readFileSync(STYLE_PATH, "utf8");
 
+test("ページ名と紹介文は冒頭だけに表示し、一覧の領域名は見出しを参照する", () => {
+  const intro = "AIアプリを、ここに少しずつ並べていきます。";
+  const hero = html.match(/<section class="hero">([\s\S]*?)<\/section>/)[1];
+  assert.match(hero, /<h1>AIアプリ研究所<\/h1>/);
+  assert.ok(hero.includes(intro));
+  assert.equal(html.split(intro).length - 1, 1);
+  assert.doesNotMatch(html, /<h2[^>]*>AIアプリ研究所<\/h2>/);
+  const list = html.match(/<section class="ai-lab" aria-labelledby="([^"]+)">([\s\S]*?)<\/section>/);
+  assert.ok(list);
+  assert.ok(list[2].includes(`<h2 id="${list[1]}">アプリ一覧</h2>`));
+  assert.equal(html.split(`id="${list[1]}"`).length - 1, 1);
+});
+
 test("初回起動待ちの案内をカード一覧の直前に1か所だけ表示する", () => {
   const firstSentence = "一部のアプリは、初回表示に時間がかかることがあります。";
   const secondSentence = "起動中の画面が出たら、そのまま少しお待ちください。";
